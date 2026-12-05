@@ -1,3 +1,27 @@
+# kanelynch-nx-installer
+
+The web installer of kanelynch-nx, the Nintendo Switch port of Kane & Lynch: Dead Men (Xbox 360, 534307E0), made from
+renut_nx_ultimate_installer (below, unchanged as the template's documentation). The player gives the page their own
+disc (an `.iso`, or the folder it was extracted to), the title update (required: without it the game stops at its
+dirty-disc message) and optionally the DLC packages (The Dope Bag); the page makes the SD card's
+`switch/kanelynch-nx/` folder as a zip. Nothing of the game is in this repository or on the page.
+
+What this port's page does (`game.json`):
+- **No shaders** (`"shaders": false`, 2026-12-06): the release NRO (1.0.0-rc2, PGO + LTO) carries its own shaders, as
+  measured on the console; the release-shaders form would be a build never run there.
+- **Sound as Opus** (`"opcm"`, `lib/opcm.js` with `lib/ioi.js`): the PCM sound of `XBox2_{Def,Fre,Ger,Ita,Spa}.str` and
+  the scenes' WAV banks as `.opcm` (CELT-only; 4-8 channel music as stereo pairs), about 3.2 GB to 0.9 GB; the XMA
+  sounds, headers and lip-sync data are kept byte for byte. Needs the browser's Opus encoder (WebCodecs); unticked or
+  without one, the original sound is kept.
+- **LZ4** for the scenes' `.whd` sound tables; the zips, movies and `default.xex` are kept as they are (compressed
+  already). The movies are not re-encoded (the port has no movie hook yet).
+- The title update's `default.xexp` goes next to `default.xex`, its `KaneAndLynch.zip` and `data.zip` to `update/`; the
+  DLC packages to `dlc/`, read in place.
+
+`release/`: `kanelynch-nx.nro`, `kanelynch.toml` (the player's settings: diagnostics off), `manifest.json`
+(`tools/make_release.py`). Checked with `test/full_node.mjs` on the disc image, the title update package and the DLC
+(`--opus`: the page's own writer, with ffmpeg's libopus in place of the browser's encoder).
+
 # renut_nx_ultimate_installer
 
 The web installer for ports made from the ultimate base ([renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base)).

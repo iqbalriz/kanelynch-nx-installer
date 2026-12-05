@@ -39,6 +39,17 @@ game.then((g) => {
   $('movies-row').hidden = !g.movies;
   $('audio-row').hidden = !g.audio && !g.opcm;  // kanelynch-nx-installer: the PCM sound (game.json opcm) has the same option
   $('reencode-note').hidden = !g.movies && !g.audio && !g.opcm;
+  // kanelynch-nx-installer (2026-12-06): a page that makes no shaders (the NRO carries them) and re-encodes no movies
+  // says so, instead of the template's text.
+  if (!g.shaders) {
+    $('work-note').textContent = "The game's files are packed on all of this computer's cores with LZ4 or ZXC (the game " +
+      'reads them as they were); the shaders are inside the NRO. The zip downloads while it is written.';
+  }
+  if (!g.movies && (g.audio || g.opcm)) {
+    $('reencode-note').textContent = 'The sound re-encode is lossy (smaller files, a little less quality) and optional: ' +
+      "untick it to keep the game's original sounds (packed losslessly, as every file is; the port plays the originals " +
+      'as before).';
+  }
   if (g.texts?.movies) $('movies-text').innerHTML = g.texts.movies;  // the game's figures, when game.json has them
   if (g.texts?.audio) $('audio-text').innerHTML = g.texts.audio;
   $('leave-out-row').hidden = !g.leave_out;  // ilomilo-nx (2026-11-26): the trial's movie, left out by default

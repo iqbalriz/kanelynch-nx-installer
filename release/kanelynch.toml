@@ -1,0 +1,68 @@
+# kanelynch-nx (Kane & Lynch: Dead Men on the Switch, Renut's renderer on deko3d): the player's options with every diagnostic off, for playing.
+# Copy over kanelynch.toml to use it (the NRO reads no other toml).
+# Samples per pixel of edge smoothing (MSAA): 1 (off, the default), 2 or 4. More gives smoother edges and more GPU work.
+msaa_level = 1
+
+# Frame rate cap: "Game" (the game's own, 30 fps as on the Xbox 360), "Off" (no cap) or a number of frames a second.
+frame_cap = "Game"
+
+# Language: "System" (the console's), "English", "French", "German", "Italian" or "Spanish".
+language = "System"
+
+# Face buttons by position, as on an Xbox pad (bottom = A). false = by letter.
+input_xbox_layout = true
+
+# Single Joy-Cons are held sideways, one per player.
+input_joycon_sideways = true
+# With it, a single Joy-Con's stick is turned for the sideways grip.
+input_joycon_sideways_stick = true
+
+# The CPU's per-call counters (switch_perf_count_calls): off for play.
+switch_perf_count_calls = false
+
+# Button mapping for each player: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+
+
+# Diagnostics off, for playing (the NRO's built-in release settings: no log, no profiler).
+log_level = "off"
+log_file_writer = false
+switch_profile_stacks = false
+renut_gpu_profile = 0.0
+banjo_renut_diag_gpu_shaders = false
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
+
+[input_p2]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""

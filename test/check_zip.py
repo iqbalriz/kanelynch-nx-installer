@@ -153,8 +153,12 @@ def check_opcm(z, entry, original):
     for s in range(streams):
         channels, bits, rate, big, pre_skip, frames, n, frame, sizes_off, pk_off = struct.unpack_from(
             '<HHIIIQIIQQ', data, str_off + 48 * s)
-        assert channels in (1, 2, 6) and bits == 16 and frames > 0 and n > 0, f'stream {s}: {channels} ch, {frames} frames'
-        sizes = struct.unpack_from(f'<{n}H', data, sizes_off)
+        # kanelynch-nx-installer (2026-12-06): 4, 6 and 8 channels are stereo pairs (handoff 11, lib/opcm.js): the
+        # packet table holds n x pairs entries (packet p of pair s at p * pairs + s).
+        assert channels in (1, 2, 4, 6, 8) and bits == 16 and frames > 0 and n > 0, \
+            f'stream {s}: {channels} ch, {frames} frames'
+        pairs = channels // 2 if channels > 2 else 1
+        sizes = struct.unpack_from(f'<{n * pairs}H', data, sizes_off)
         assert pk_off + sum(sizes) <= len(data), f'stream {s}: its packets run past the file'
     return streams
 

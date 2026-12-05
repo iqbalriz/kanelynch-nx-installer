@@ -2,7 +2,7 @@
   "title": "Kane & Lynch: Dead Men",
   "package": "kanelynch-nx",
   "nro": "kanelynch-nx.nro",
-  "shaders": true,
+  "shaders": false,
   "asis": [
     "default\\.xex",
     ".*\\.zip",
@@ -13,7 +13,8 @@
     "scenes/.*\\.whd"
   ],
   "skip": [
-    "\\$SystemUpdate/.*"
+    "\\$SystemUpdate/.*",
+    "achievements/.*"
   ],
   "needs": [
     "XBox2_Def\\.str",
