@@ -32,10 +32,10 @@ function oggPackets(bytes) {
 }
 
 // pcm: interleaved floats at `rate` -> { packets, preSkip48, ogg }
-export function encodeOpusFfmpeg(pcm, channels, rate, bitrate) {
+export function encodeOpusFfmpeg(pcm, channels, rate, bitrate, application = 'audio') {  // kanelynch-nx-installer: application
   return new Promise((resolve, reject) => {
     const ff = spawn(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-f', 'f32le', '-ar', String(rate), '-ac', String(channels),
-      '-i', 'pipe:0', '-c:a', 'libopus', '-b:a', String(bitrate), '-vbr', 'on', '-application', 'audio',
+      '-i', 'pipe:0', '-c:a', 'libopus', '-b:a', String(bitrate), '-vbr', 'on', '-application', application,
       '-frame_duration', '20', '-compression_level', '10', '-f', 'ogg', 'pipe:1']);
     const chunks = [];
     let err = '';

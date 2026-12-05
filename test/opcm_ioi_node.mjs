@@ -6,7 +6,7 @@
 //   its .WHD; with --root, OUT/<FILE's path under GAME>.opcm, else OUT/<FILE's name>.opcm)
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeOpcm } from '../lib/opcm.js';
+import { makeOpcm, OPUS_APPLICATION } from '../lib/opcm.js';
 import { encodeOpusFfmpeg } from './opus_node.mjs';
 
 const args = process.argv.slice(2);
@@ -21,7 +21,7 @@ while (args.length) {
 }
 fs.mkdirSync(out, { recursive: true });
 const encode = async (pcm48, channels, bitrate) => {
-  const r = await encodeOpusFfmpeg(pcm48, channels, 48000, bitrate);
+  const r = await encodeOpusFfmpeg(pcm48, channels, 48000, bitrate, OPUS_APPLICATION);  // CELT only, as the page
   return { packets: r.packets, preSkip: r.preSkip48 };
 };
 

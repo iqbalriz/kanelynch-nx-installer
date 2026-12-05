@@ -33,6 +33,6 @@
     "dlc": "The game's downloadable content (The Dope Bag), as the Xbox 360 packages you have (<code>LIVE</code> or <code>PIRS</code> files), or a folder of them. The game reads them in place from <code>dlc/</code>.",
     "settings": "The game reads its settings file, <code>kanelynch.toml</code>, beside the NRO.",
     "footer": "Kane &amp; Lynch: Dead Men is a trademark of IO Interactive. Not affiliated with or endorsed by IO Interactive, Square Enix, Microsoft or Nintendo.",
-    "audio": "Re-encode the PCM sound (dialogue, music, ambiences: about 3.3 GB) to Opus (recommended: about a fifth of the size; stereo 96 kbit/s, mono 48, speech at 16 kHz 32). Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or unticked, the original sound is kept."
+    "audio": "Re-encode the PCM sound (dialogue, music, ambiences: about 3.3 GB) to Opus (recommended: about a fifth of the size; stereo 96 kbit/s, mono 48, speech at 16 kHz 40). Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or unticked, the original sound is kept."
   }
 }
