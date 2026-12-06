@@ -36,7 +36,7 @@
   "texts": {
     "game": "Your Xbox 360 disc of Kane &amp; Lynch: Dead Men as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code>, <code>XBox2_Def.str</code> and <code>scenes/</code>).",
     "update": "The game's title update (required: without it the game stops at its dirty-disc message), as the Xbox 360 package you have, or the folder it was extracted to (<code>default.xexp</code>, <code>KaneAndLynch.zip</code>, <code>data.zip</code>).",
-    "dlc": "The game's downloadable content (The Dope Bag), as the Xbox 360 packages you have (<code>LIVE</code> or <code>PIRS</code> files), or a folder of them. The game reads them in place from <code>dlc/</code>.",
+    "dlc": "The game's downloadable content (The Dope Bag), as the Xbox 360 packages you have (<code>LIVE</code> or <code>PIRS</code> files), or a folder of them. The game reads them in place from <code>dlc/</code>. Its maps are Fragile Alliance only: play them alone through Multiplayer, Fragile Alliance, System Link, Host a Match, with Number of players at 1 (the port allows 1 to 3 players, after Reflocs's PC mod &quot;Solo Fragile Alliance&quot;).",
     "settings": "The game reads its settings file, <code>kanelynch.toml</code>, beside the NRO.",
     "footer": "Kane &amp; Lynch: Dead Men is a trademark of IO Interactive. Not affiliated with or endorsed by IO Interactive, Square Enix, Microsoft or Nintendo.",
     "audio": "Re-encode the PCM sound (dialogue, music, ambiences: about 3.3 GB) to Opus (recommended: about a fifth of the size; stereo 96 kbit/s, mono 48, speech at 16 kHz 40). Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or unticked, the original sound is kept.",
