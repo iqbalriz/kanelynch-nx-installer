@@ -7,8 +7,25 @@ dirty-disc message) and optionally the DLC packages (The Dope Bag); the page mak
 `switch/kanelynch-nx/` folder as a zip. Nothing of the game is in this repository or on the page.
 
 What this port's page does (`game.json`):
-- **No shaders** (`"shaders": false`, 2026-12-06): the release NRO (1.0.0-rc2, PGO + LTO) carries its own shaders, as
-  measured on the console; the release-shaders form would be a build never run there.
+- **The shaders, as pgr3-nx-installer's** (`"shaders": true`, 2026-12-08, 1.0.0-rc6): the release NRO is the
+  release-shaders build (`-DBANJO_RENUT_RELEASE_SHADERS=ON`) and carries only the 20 shaders the game makes at runtime
+  (in no game file; the records' `nro_shaders`, read back by `lib/nro.js`). The page makes the other 318 from the
+  player's files: 68 in `default.xex` (the title update's image) and 250 in 11 records, each a scene's `.fxc` member of
+  its `.zip` (`deflate_raw`; the port's `tools/kanelynch_shader_records.py`; Kane & Lynch's zips keep 4 bytes after
+  each deflate stream inside the member's size, so a record's `stored` is the stream's own length). Then it compiles
+  the variants: 95 % (1,479 in `variants.txt`, about 21 MB on the card) or 99 % (4,060 with `variants_99.txt`, about
+  29 MB; the page's estimate says 53: one mean size for both levels), predicted from the user's console list
+  (`release/pipeline_list.bin`, 5,105 records) with `tools/deko3d_variant_predict.py`; the cuts (95: score 0.1786,
+  99: 0.0421) are where a prediction from the list's first 75 % reached 95 / 99 % of the whole list
+  (`tools/predict_curve.py`; from 50 % it stopped at 82 %: the later chapters draw pixel shaders the first half never
+  did). No dictionaries (`--glsl-dict`, `--dksh-dict`): trained on the game's shaders they would be game-derived bytes
+  on the page (pgr3-nx-installer ships none either).
+- **The page's chain is the port's** (2026-12-08): `py/` from the port (`tools/sync_from_base.py --base ../kanelynch-nx`),
+  `wasm/renut_hlsl` from its translator (Kane & Lynch's COLOR2-4 interpolators), `wasm/uam` from its uam (patches
+  9-12) with `lib/variants.js`'s cache tag `uam110-sw8-bnx6`, both with Emscripten 6.0.11. The template's uam and tag
+  (bnx4) made a cache the console refused (another compiler's: it compiled about 146 variants again in a session); the
+  port's uam gives the PC uam's binaries byte for byte on all 338 shaders (the template's differed in 31). With it, a
+  console session on the page's 95 % files compiled about 10 variants.
 - **Sound as Opus** (`"opcm"`, `lib/opcm.js` with `lib/ioi.js`): the PCM sound of `XBox2_{Def,Fre,Ger,Ita,Spa}.str` and
   the scenes' WAV banks as `.opcm` (CELT-only; 4-8 channel music as stereo pairs), about 3.2 GB to 0.9 GB; the XMA
   sounds, headers and lip-sync data are kept byte for byte. Needs the browser's Opus encoder (WebCodecs); unticked or

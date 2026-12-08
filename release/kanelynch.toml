@@ -3,8 +3,9 @@
 # Samples per pixel of edge smoothing (MSAA): 1 (off, the default), 2 or 4. More gives smoother edges and more GPU work.
 msaa_level = 1
 
-# Frame rate cap: "Game" (the game's own, 30 fps as on the Xbox 360), "Off" (no cap) or a number of frames a second.
-frame_cap = "Game"
+# Frame rate cap: "60" (the default: up to 60 fps where the console keeps up), "Game" (the game's own, 30 fps as on
+# the Xbox 360), "Off" (no cap) or a number of frames a second.
+frame_cap = "60"
 
 # Language: "System" (the console's), "English", "French", "German", "Italian" or "Spanish".
 language = "System"

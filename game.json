@@ -2,7 +2,7 @@
   "title": "Kane & Lynch: Dead Men",
   "package": "kanelynch-nx",
   "nro": "kanelynch-nx.nro",
-  "shaders": false,
+  "shaders": true,
   "asis": [
     "default\\.xex",
     ".*\\.zip",
