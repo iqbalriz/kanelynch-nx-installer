@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0-rc6",
+  "version": "1.0.0",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "74f3ead3f99cc3c5a697cfd68b36e75b2cafc9bb134b29e18243080a74b9fb04",
       "nro": "kanelynch-nx.nro",
-      "nro_sha256": "3f948bc87da483af059f33b67358e65fe3384f5310149418ec0aca5059b80c86",
+      "nro_sha256": "c0fa2d57c40268bc0169612f114d7b6220fb3c187f051a5d99a58d3fbc57e696",
       "game_files": {
         "default.xex": 11649024,
         "GameCtrl.xml": 11499,

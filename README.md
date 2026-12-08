@@ -45,7 +45,7 @@ zip and `test/check_release.py` on the commit; then on the console (2026-12-08):
 plays, and the game keeps the page's shader cache (about 10 variants compiled in a session, against about 146 with the
 template's uam).
 
-**1.0.0-rc6** (2026-12-08, by Iqbalriz): `release/kanelynch-nx.nro` is kanelynch-nx 1.0.0-rc6 (PGO+LTO trained on the
+**1.0.0** (2026-12-08, by Iqbalriz): `release/kanelynch-nx.nro` is kanelynch-nx 1.0.0 (PGO+LTO trained on the
 junkyard fight and the police-car explosion, 60 fps by default, the release-shaders build). The page's icon is the
 game's cover art.
 
