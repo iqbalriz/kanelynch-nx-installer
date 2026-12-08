@@ -22,7 +22,8 @@
   ],
   "dlc": true,
   "update": {
-    "title": "Title Update #2"
+    "title": "Title Update #2",
+    "folder": "update_root"
   },
   "opcm": {
     "match": "XBox2_(Def|Fre|Ger|Ita|Spa)\\.str|scenes/.*\\.wav",

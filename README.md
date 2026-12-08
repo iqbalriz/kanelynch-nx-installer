@@ -32,7 +32,9 @@ What this port's page does (`game.json`):
   without one, the original sound is kept.
 - **LZ4** for the scenes' `.whd` sound tables; the zips, movies and `default.xex` are kept as they are (compressed
   already). The movies are not re-encoded (the port has no movie hook yet).
-- The title update's `default.xexp` goes next to `default.xex`, its `KaneAndLynch.zip` and `data.zip` to `update/`; the
+- The title update's `default.xexp` goes next to `default.xex`, its `KaneAndLynch.zip` and `data.zip` to `update_root/`
+  (`game.json` `update.folder`, 2026-12-08: the folder the NRO reads; the template's `update/` gave the user's first
+  install from the page the game's dirty-disc message); the
   DLC packages to `dlc/`, read in place.
 
 `release/`: `kanelynch-nx.nro`, `kanelynch.toml` (the player's settings: diagnostics off), `manifest.json`

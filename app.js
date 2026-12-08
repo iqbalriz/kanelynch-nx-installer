@@ -209,7 +209,7 @@ async function chooseUpdate(list, what) {
     return;
   }
   show('good', `${title[0].toUpperCase()}${title.slice(1)}, supported: its default.xexp goes to switch/${g.package}/game_root/, ` +
-       `its other files to switch/${g.package}/update/.`, updateDetected);
+       `its other files to switch/${g.package}/${g.update?.folder || 'update'}/.`, updateDetected);  // update.folder (2026-12-08)
   update = list;
   updateCreate();
 }

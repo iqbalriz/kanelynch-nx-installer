@@ -253,14 +253,15 @@ def main():
             if not update:
                 raise SystemExit('FAIL: the build names a title update: pass its extracted folder as the third argument')
             want = {'default.xexp': root + 'game_root/default.xexp',
-                    **{p: root + 'update/' + p for p in build['update']['files']}}
+                    **{p: root + (cfg.get('update') or {}).get('folder', 'update') + '/' + p  # update.folder (2026-12-08)
+                       for p in build['update']['files']}}
             for rel, entry in want.items():
                 if entry not in names:
                     raise SystemExit(f'FAIL: no {entry} (the title update file {rel})')
                 if entry_sha(z, entry) != file_sha(os.path.join(update, rel)):
                     raise SystemExit(f'FAIL: {entry} is not the title update file {rel}')
                 placed.add(entry)
-            print(f'title update: {len(want)} files right (default.xexp in game_root/, {len(want) - 1} in update/)')
+            print(f'title update: {len(want)} files right (default.xexp in game_root/, {len(want) - 1} in {(cfg.get('update') or {}).get('folder', 'update')}/)')
         count = packed_in = packed_out = as_is = 0
         for dirpath, _, files in os.walk(game):
             for f in sorted(files):
