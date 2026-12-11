@@ -1,14 +1,15 @@
-KATAMARI-NX - licenses of the software in this package
-======================================================
+KANELYNCH-NX - licenses of the software in this package
+=======================================================
 
-katamari-nx.nro is free software under the GNU General Public License, version 3 (full text below).
-Source code: https://github.com/ChanseyIsTheBest/katamari-nx
+kanelynch-nx.nro is free software under the GNU General Public License, version 3 (full text below).
+Source code: https://github.com/iqbalriz/kanelynch-nx
 
 It contains code from these projects and libraries, under their own licenses (full texts below):
 
-  katamari-nx, by ChanseyIsTheBest ..................................... GPL-3.0
-  futari-nx, by ChanseyIsTheBest ....................................... GPL-3.0
-  sa2-nx, by ChanseyIsTheBest (the port it started from) .............. GPL-3.0
+  kanelynch-nx, by Iqbalriz ............................................ GPL-3.0
+  renut_nx_ultimate_base and the ports it carries (katamari-nx,
+    futari-nx, culdcept-nx, pgr3-nx and others), by ChanseyIsTheBest .. GPL-3.0
+  sa2-nx, by ChanseyIsTheBest (the port the base started from) ........ GPL-3.0
   masseffect-nx, by NebadasSwifty (the native renderer it grew from) ... GPL-3.0
   nfsmw-nx, by StevensND (the Horizon layer of the SDK and tools) ...... GPL-3.0, BSD-3-Clause (SDK parts)
   NFSMW Recompiled, by madelrandel-blip ................................ GPL-3.0
@@ -21,6 +22,7 @@ It contains code from these projects and libraries, under their own licenses (fu
   rr6-nx, sasrt-nx and culdcept-nx, by ChanseyIsTheBest (the LZ4 / ZXC
     game files, the Opus sounds, the H.265 movies, the DLC read in
     place; through the ultimate base) ................................... GPL-3.0
+  Ridge Racer 6 Recomp, by Sirhalo23 (XMA loop data; through rr6-nx) .. BSD-3-Clause
   plume, by renderbag and contributors ................................. MIT
   deko3d, by fincs (devkitPro) ......................................... zlib License
   uam, by fincs, with SwitchWakerHD's patches .......................... zlib License, MPL-2.0 (the patches)
@@ -52,8 +54,8 @@ It contains code from these projects and libraries, under their own licenses (fu
   Expat ................................................................ MIT
 
 FFmpeg and libmspack are covered by the GNU Lesser General Public License, version 2.1. Their source code, including
-the files changed for this port, and everything needed to rebuild katamari-nx.nro and relink it with modified versions of
-those libraries, are available at https://github.com/ChanseyIsTheBest/katamari-nx (see THIRD_PARTY_NOTICES.md and
+the files changed for this port, and everything needed to rebuild kanelynch-nx.nro and relink it with modified versions of
+those libraries, are available at https://github.com/iqbalriz/kanelynch-nx (see THIRD_PARTY_NOTICES.md and
 docs/building.md there). FFmpeg is https://ffmpeg.org; libmspack is https://www.cabextract.org.uk/libmspack/.
 The H.265 movie decoder (tools/switch/nxvideo there) is FFmpeg 7.1 built by devkitPro's switch-ffmpeg recipe with
 --enable-gpl and averne's nvtegra backend; its build script and the shim are in that folder.
@@ -63,7 +65,8 @@ installer and by the console) are made from your own copy of the game. They are 
 must not be shared.
 
 ====================================================================================================================
-GNU General Public License, version 3 (katamari-nx, futari-nx, sa2-nx, masseffect-nx, nfsmw-nx, NFSMW Recompiled, banjo-nx)
+GNU General Public License, version 3 (kanelynch-nx, renut_nx_ultimate_base and its ports, sa2-nx, masseffect-nx,
+nfsmw-nx, NFSMW Recompiled, banjo-nx)
 ====================================================================================================================
 
                     GNU GENERAL PUBLIC LICENSE
@@ -2609,7 +2612,7 @@ reNut (the Direct3D-level renderer)
 ====================================================================================================================
 
 reNut, https://github.com/masterspike52/reNut, by reNut and masterspike52. It has no license file; its author
-permits this port to reuse it. Its adaptation (banjo-nx, by ChanseyIsTheBest) is part of katamari-nx's source, under
+permits this port to reuse it. Its adaptation (banjo-nx, by ChanseyIsTheBest) is part of kanelynch-nx's source, under
 the GNU General Public License, version 3 above.
 
 ====================================================================================================================
@@ -2719,7 +2722,7 @@ uam: SwitchWakerHD's patches (MPL-2.0)
 
 The changes to uam marked "SwitchWakerHD patch N" are subject to the terms of the Mozilla Public License, v. 2.0.
 A copy of the MPL is at https://mozilla.org/MPL/2.0/. Their source code is in app/thirdparty/uam of
-https://github.com/ChanseyIsTheBest/katamari-nx.
+https://github.com/iqbalriz/kanelynch-nx.
 
 ====================================================================================================================
 smol-v (MIT)
@@ -2885,3 +2888,36 @@ https://datatracker.ietf.org/ipr/1914/
 
 Broadcom Corporation:
 https://datatracker.ietf.org/ipr/1526/
+
+====================================================================================================================
+BSD 3-Clause License (Ridge Racer 6 Recomp)
+====================================================================================================================
+
+BSD 3-Clause License
+
+Copyright (c) 2026, Sirhalo23
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
