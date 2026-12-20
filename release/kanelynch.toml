@@ -21,6 +21,10 @@ input_joycon_sideways_stick = true
 # The CPU's per-call counters (switch_perf_count_calls): off for play.
 switch_perf_count_calls = false
 
+# Fragile Alliance for 1 to 3 players as well (Multiplayer, Fragile Alliance, System Link, Host a Match: Number of
+# players). The way to play The Dope Bag DLC's maps alone. false = the game's 4-player minimum.
+kanelynch_fa_solo = true
+
 # Button mapping for each player: the Switch buttons that press each Xbox button. Empty = default.
 # Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
 

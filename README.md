@@ -36,8 +36,8 @@ dirty-disc message) and, optionally, the DLC "The Dope Bag". In the browser, wit
 
 What this fork changed from the template (9633385): `game.json` (the files, the update in `update_root/`, the DLC, the
 Opus sound and H.265 movies), `lib/ioi.js` for Glacier's sound files, `update.folder` in `lib/update.js`, pgr3-nx-installer's `tools/make_release.py` (the records' `nro_shaders`), `py/`,
-`wasm/renut_hlsl` and `wasm/uam` from the port (its translator and uam patches 9-12, with `lib/variants.js`'s cache tag
-`uam110-sw8-bnx6`: the template's uam made a cache the console refused), and the title update step as
+`wasm/renut_hlsl` and `wasm/uam` from the port (its translator and uam patches, with `lib/variants.js`'s cache tag
+`uam110-sw8-bnx7` since 1.0.1, `bnx6` before: the template's uam made a cache the console refused), and the title update step as
 pgr3-nx-installer's ("Add Title Update #2").
 
 Tested with `test/full_node.mjs` on the disc image, the title update package and the DLC, `test/check_zip.py` on its
@@ -48,6 +48,10 @@ template's uam).
 **1.0.0** (2026-12-08, by Iqbalriz): `release/kanelynch-nx.nro` is kanelynch-nx 1.0.0 (PGO+LTO trained on the
 junkyard fight and the police-car explosion, 60 fps by default, the release-shaders build). The page's icon is the
 game's cover art.
+
+**1.0.1** (2026-12-20, by Iqbalriz): kanelynch-nx 1.0.1, rebased on the latest base (about 9 % more frames a
+second in the first mission on the console) with the DLC crash fixed; `py/`, `wasm/renut_hlsl` and `wasm/uam` from
+it again (cache tag `bnx7`), and the 95 % / 99 % shader levels predicted from the pipelines of every recorded session.
 
 Making a release, testing locally and how the page works: see
 [renut_nx_ultimate_installer](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_installer)'s README.
