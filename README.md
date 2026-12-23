@@ -17,9 +17,10 @@ dirty-disc message) and, optionally, the DLC "The Dope Bag". In the browser, wit
   its `.zip`, `deflate_raw`; Kane & Lynch's zips keep 4 bytes after each deflate stream inside the member's size, so a
   record's `stored` is the stream's own length; the port's `tools/kanelynch_shader_records.py`), and 20 that the game
   makes at run time, built into the release NRO (`release/kanelynch-nx.nro`, `BANJO_RENUT_RELEASE_SHADERS`).
-- **The shader variants compiled for the Switch**, at a coverage the player picks: **95 %** (1,479 variants, the
-  default, about 21 MB on the SD card) or **99 %** (4,060, about 29 MB; the page's estimate says 53 MB, one mean size
-  for both levels), from the console's own pipeline list (`release/pipeline_list.bin`) and the port's predictor. The
+- **The shader variants compiled for the Switch**, at a coverage the player picks: **95 %** (2,640 variants, the
+  default, about 36 MB on the SD card) or **99 %** (5,276, about 44 MB; the page's estimate says 72 MB, one mean size
+  for both levels; both with the raw vertex inputs' constants and the generic variants, `make_release.py
+  --variant-arg=--raw-inputs=<pipeline list> --variant-arg=--generic`, which 1.0.1 as released lacks), from the console's own pipeline list (`release/pipeline_list.bin`) and the port's predictor. The
   cuts (score 0.1786 and 0.0421) are where a prediction from the list's first 75 % reached 95 and 99 % of the whole
   list. More coverage: fewer first-time shader compiles while playing, a longer install. No dictionaries: trained on
   the game's shaders, they would put game-derived bytes on the page.
