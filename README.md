@@ -20,8 +20,8 @@ dirty-disc message) and, optionally, the DLC "The Dope Bag". In the browser, wit
 - **The shader variants compiled for the Switch**, at a coverage the player picks: **95 %** (2,640 variants, the
   default, about 36 MB on the SD card) or **99 %** (5,276, about 44 MB; the page's estimate says 72 MB, one mean size
   for both levels; both with the raw vertex inputs' constants and the generic variants, `make_release.py
-  --variant-arg=--raw-inputs=<pipeline list> --variant-arg=--generic`, which 1.0.1 as released lacks), from the console's own pipeline list (`release/pipeline_list.bin`) and the port's predictor. The
-  cuts (score 0.1786 and 0.0421) are where a prediction from the list's first 75 % reached 95 and 99 % of the whole
+  --variant-arg=--raw-inputs=<pipeline list> --variant-arg=--generic`, since 1.0.2),
+  from the console's own pipeline list (`release/pipeline_list.bin`) and the port's predictor. The cuts (score 0.1786 and 0.0421) are where a prediction from the list's first 75 % reached 95 and 99 % of the whole
   list. More coverage: fewer first-time shader compiles while playing, a longer install. No dictionaries: trained on
   the game's shaders, they would put game-derived bytes on the page.
 - **The game's files** as they are or LZ4-packed (the scenes' `.whd` sound tables), the update's `default.xexp` next to
@@ -53,6 +53,10 @@ game's cover art.
 **1.0.1** (2026-12-20, by Iqbalriz): kanelynch-nx 1.0.1, rebased on the latest base (about 9 % more frames a
 second in the first mission on the console) with the DLC crash fixed; `py/`, `wasm/renut_hlsl` and `wasm/uam` from
 it again (cache tag `bnx7`), and the 95 % / 99 % shader levels predicted from the pipelines of every recorded session.
+
+**1.0.2** (2026-12-23, by Iqbalriz): the same NRO as 1.0.1; the page now compiles the vertex shader variants the game
+really asks for (the raw vertex inputs' constants). In an emulator run into the first mission 1.0.1's package compiled
+78 shaders while playing, this one none.
 
 Making a release, testing locally and how the page works: see
 [renut_nx_ultimate_installer](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_installer)'s README.
